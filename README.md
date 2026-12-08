@@ -2,7 +2,17 @@
 
 Independent Unity 6 package extracted from the texture payload pipeline used in Satiswash and AntiStress. It targets Android build size: suitable textures ship as AV1 RGB plus lossless alpha, with same-size placeholders restored before use. Runtime decoding and a bounded decoded-pixel disk cache are included.
 
-This is a local `0.1.0` package for integration testing. It has not been published to GitHub.
+Version `0.1.0` is available for integration testing. Review the platform limits and verification results before using it in a production game.
+
+## Install from GitHub
+
+In Unity, open **Window > Package Management > Package Manager**, choose **+ > Install package from Git URL**, and enter:
+
+```text
+https://github.com/AbdulRehmanUnity/texture-codec.git
+```
+
+Git must be installed and available to Unity. The package is at the repository root; no `?path=` option is needed.
 
 ## Install locally
 
@@ -48,7 +58,7 @@ Avoid normal maps, linear/data textures and packed SpriteAtlas textures. Custom 
 
 The historical native library name `SatiswashArt` is retained to match the existing `sw_art_*` ABI. No game scripts or game assets are required. The included [dav1d license](DAV1D-LICENSE.txt) applies to that dependency. Native source included here is the macOS decoder wrapper; Android library build sources are not available in the source projects.
 
-Keep this package local until the documented checks and device/build comparisons meet your release requirements.
+Complete the documented checks and device/build comparisons before adopting the package in a production game.
 
 ## Encoding workflow
 
@@ -57,8 +67,10 @@ Keep this package local until the documented checks and device/build comparisons
 3. Create a Python virtual environment outside the package, install `Tools~/requirements.txt`, and run the encoder from the game project's root:
 
    ```sh
-   /path/to/venv/bin/python -I /Volumes/Gamistan/_UnityProjects/texture-codec/Tools~/encode.py --floor 41 --gain 2.0
+   /path/to/venv/bin/python -I /path/to/texture-codec/Tools~/encode.py --floor 41 --gain 2.0
    ```
+
+   Replace `/path/to/texture-codec` with the installed package folder (use Package Manager to locate it). Run from the consuming project root, or pass `--project /path/to/unity-project`.
 
    `--floor` controls visible-pixel PSNR and `--gain` sets the minimum estimated size improvement. PyAV must provide `libaom-av1` encoding and AV1 decoding support.
 4. Run **Tools > Texture Codec > 3 Apply Selection**. This creates `Assets/Resources/TextureCodec/Registry.asset`, payloads under `Assets/Resources/TextureCodec/Payloads`, per-group reference assets under `Assets/Resources/TextureCodec/Groups`, and project-local import state under `Assets/TextureCodecData`.
