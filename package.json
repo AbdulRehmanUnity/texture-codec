@@ -1,0 +1,10 @@
+{
+  "name": "com.gamistan.texture-codec",
+  "version": "0.1.0",
+  "displayName": "Texture Codec",
+  "description": "Android AV1 texture payload pipeline with runtime restoration and decoded disk caching.",
+  "unity": "6000.0",
+  "author": { "name": "Gamistan" },
+  "keywords": ["texture", "av1", "compression", "android"],
+  "dependencies": {}
+}

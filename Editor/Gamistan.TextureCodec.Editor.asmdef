@@ -1,0 +1,18 @@
+{
+    "name": "Gamistan.TextureCodec.Editor",
+    "rootNamespace": "Gamistan.TextureCodec.Editor",
+    "references": [
+        "Gamistan.TextureCodec"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
